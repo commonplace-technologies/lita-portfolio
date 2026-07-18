@@ -7,6 +7,7 @@ no CMS, no external image host — content and images live in this repo.
 Design direction: "the studio ledger" — plaster/charcoal ground, a dark green
 accent, a serif for titles and monospace for every number (catalog numbers,
 dimensions, years), so writing and record-keeping read as distinct registers.
+Full reference: [`docs/house-style.md`](docs/house-style.md).
 
 ## One-time setup
 

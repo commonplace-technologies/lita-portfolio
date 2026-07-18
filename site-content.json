@@ -1,0 +1,34 @@
+{
+  "site": {
+    "title": "Lita Bacus",
+    "domain": "lita.bacus.org",
+    "tagline": "Photography, painting, and three-dimensional work.",
+    "intro": "Selected work is catalogued below by medium, in the order it entered the studio.",
+    "nav": [
+      { "label": "Work", "url": "/#work" },
+      { "label": "About", "url": "/about/" },
+      { "label": "Contact", "url": "/contact/" }
+    ]
+  },
+  "galleries": [
+    {
+      "id": "photography",
+      "roman": "I",
+      "title": "Photography",
+      "projects": ["photography-01", "photography-02", "photography-03"]
+    },
+    {
+      "id": "painting",
+      "roman": "II",
+      "title": "Painting",
+      "projects": ["painting-01", "painting-02", "painting-03"]
+    },
+    {
+      "id": "three-dimensional",
+      "roman": "III",
+      "title": "Three-dimensional",
+      "projects": ["three-dimensional-01", "three-dimensional-02"]
+    }
+  ],
+  "aboutPages": ["about", "contact"]
+}

@@ -56,7 +56,7 @@ ${bodyHtml}
 
   <footer class="site-footer">
     <div class="shell">
-      <p class="mono">&copy; ${escapeHtml(site.site.title)} &middot; ${escapeHtml(site.site.domain)} &middot; the studio ledger</p>
+      <p class="mono">&copy; ${escapeHtml(site.site.title)} &middot; ${escapeHtml(site.site.domain)} &middot; <a href="/style/">the studio ledger</a></p>
     </div>
   </footer>
 
@@ -120,6 +120,97 @@ function pageHtml(page) {
     </section>`;
 }
 
+const COLOR_TOKENS = [
+  { name: "--ground", light: "#E8E7DE", dark: "#201F1B", desc: "Page background" },
+  { name: "--surface", light: "#DEDBCE", dark: "#2A2925", desc: "Placeholder-image texture" },
+  { name: "--ink", light: "#26241F", dark: "#EDEAE2", desc: "Primary text" },
+  { name: "--ink-soft", light: "#57544A", dark: "#A39F94", desc: "Secondary text, metadata" },
+  { name: "--line", light: "#b9b4a6", dark: "#48453D", desc: "Hairline borders" },
+  { name: "--accent", light: "#2A4736", dark: "#6FA482", desc: "The only accent — numbers, links, hover" },
+];
+
+const TYPE_SCALE = [
+  ["Hero title", "clamp(2.1rem, 5vw, 2.9rem)", "500", "serif"],
+  ["Page title", "1.8rem", "500", "serif"],
+  ["Detail title", "1.6rem", "500", "serif"],
+  ["Wordmark", "1.05rem", "500", "serif"],
+  ["Gallery heading", "1.1rem", "500", "serif + mono"],
+  ["Ledger row title", "1.02rem", "400", "serif"],
+  ["Body / intro", "1.02rem", "400", "sans"],
+  ["Nav link", "0.85rem", "400", "sans"],
+  ["Ledger metadata", "0.75–0.85rem", "400", "mono"],
+  ["Footer", "0.75rem", "400", "mono"],
+];
+
+function styleGuideHtml(exampleGallery, exampleProject) {
+  const swatches = COLOR_TOKENS.map(
+    (c) => `        <div class="swatch">
+          <div class="swatch-fill" style="background:var(${c.name})"></div>
+          <p class="swatch-name mono">${c.name}</p>
+          <p class="swatch-desc">${escapeHtml(c.desc)}</p>
+          <p class="swatch-hex mono">${c.light} &middot; ${c.dark}</p>
+        </div>`
+  ).join("\n");
+
+  const typeRows = TYPE_SCALE.map(
+    ([role, size, weight, family]) =>
+      `        <tr><td>${escapeHtml(role)}</td><td class="mono">${escapeHtml(size)}</td><td class="mono">${escapeHtml(weight)}</td><td>${escapeHtml(family)}</td></tr>`
+  ).join("\n");
+
+  return `    <section class="page">
+      <h1 class="serif">Style</h1>
+      <p>The tokens and components behind this site, rendered with the site's own stylesheet. Toggle light/dark above to see the palette invert. Written reference: <a href="https://github.com/litabacus/lita-portfolio/blob/main/docs/house-style.md">docs/house-style.md</a>.</p>
+    </section>
+
+    <section class="styleguide-section">
+      <h2 class="serif">Color</h2>
+      <div class="swatch-grid">
+${swatches}
+      </div>
+    </section>
+
+    <section class="styleguide-section">
+      <h2 class="serif">Type</h2>
+      <div class="type-specimen">
+        <p class="label mono">serif — hero title</p>
+        <p class="serif" style="font-size:clamp(2.1rem, 5vw, 2.9rem); font-weight:500; margin:0;">Photography, painting.</p>
+      </div>
+      <div class="type-specimen">
+        <p class="label mono">mono — catalog number, dimensions, year</p>
+        <p class="mono" style="font-size:1.1rem; margin:0;">I.1 &middot; 16 &times; 20 in &middot; 2024</p>
+      </div>
+      <div class="type-specimen">
+        <p class="label mono">sans — body / UI</p>
+        <p style="font-size:1.02rem; margin:0; max-width:46ch;">Selected work is catalogued below by medium, in the order it entered the studio.</p>
+      </div>
+      <table class="type-table">
+        <thead>
+          <tr><th>Role</th><th>Size</th><th>Weight</th><th>Family</th></tr>
+        </thead>
+        <tbody>
+${typeRows}
+        </tbody>
+      </table>
+    </section>
+
+    <section class="styleguide-section">
+      <h2 class="serif">Components</h2>
+      <p class="label mono">ledger row</p>
+      <div class="ledger" style="margin-bottom:1.6rem;">
+${ledgerRow(exampleProject)}
+      </div>
+      <p class="label mono">metadata line</p>
+      <div class="detail-meta mono" style="margin-bottom:1.6rem;">
+        <span>Medium: <strong>${escapeHtml(exampleProject.medium || "—")}</strong></span>
+        <span>Dimensions: <strong>${escapeHtml(exampleProject.dimensions || "—")}</strong></span>
+        <span>Year: <strong>${escapeHtml(exampleProject.year || "—")}</strong></span>
+        <span>Cat. no: <strong>${escapeHtml(exampleProject.catalog_no)}</strong></span>
+      </div>
+      <p class="label mono">back-link breadcrumb</p>
+      <a class="detail-back mono" href="/#work" style="margin-bottom:0;">&larr; ${escapeHtml(exampleGallery.roman)}. ${escapeHtml(exampleGallery.title)}</a>
+    </section>`;
+}
+
 async function build() {
   await rm(dist, { recursive: true, force: true });
   await mkdir(dist, { recursive: true });
@@ -161,6 +252,14 @@ async function build() {
       layout({ title: `${page.title} — ${site.site.title}`, active: page.title, bodyHtml: pageHtml(page) })
     );
   }
+
+  // style guide
+  const { gallery: exampleGallery, projects: exampleProjects } = galleriesWithProjects[0];
+  await mkdir(path.join(dist, "style"), { recursive: true });
+  await writeFile(
+    path.join(dist, "style", "index.html"),
+    layout({ title: `Style — ${site.site.title}`, bodyHtml: styleGuideHtml(exampleGallery, exampleProjects[0]) })
+  );
 
   // assets
   await cp(path.join(root, "assets"), path.join(dist, "assets"), { recursive: true });

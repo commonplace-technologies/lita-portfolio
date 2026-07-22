@@ -1,4 +1,4 @@
-name: Deploy to GitHub Pages
+name: Deploy to Cloudflare Pages
 
 on:
   push:
@@ -7,16 +7,23 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
   cancel-in-progress: true
 
 jobs:
-  build:
-    runs-on: ubuntu-latest
+  deploy:
+    # Org policy: self-hosted only (hosted runners are disabled org-wide, which
+    # is also why the old ubuntu-latest + Pages-artifact flow could never run).
+    # lita.bacus.org serves from the Cloudflare Pages project lita-bacus-org
+    # (cut over 2026-07-21 — GitHub Pages cert provisioning was stuck, HTTPS
+    # never worked there).
+    runs-on: [self-hosted, lebowski]
+    env:
+      # Least-privilege token can't read /memberships to auto-discover the
+      # account; account ids are not secret (they're in every dashboard URL).
+      CLOUDFLARE_ACCOUNT_ID: "4f7f1bb90f77c87242ac5fffed2c8539"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -24,16 +31,8 @@ jobs:
           node-version: 20
       - run: npm ci
       - run: npm run build
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Deploy to Cloudflare Pages
+        env:
+          # Repo (or org) secret: Cloudflare API token with Cloudflare Pages: Edit.
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: npx --yes wrangler@4 pages deploy dist --project-name lita-bacus-org --branch main

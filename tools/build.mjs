@@ -181,7 +181,7 @@ ${swatches}
       </div>
       <div class="type-specimen">
         <p class="label mono">sans — body / UI</p>
-        <p style="font-size:1.02rem; margin:0; max-width:46ch;">Selected work is catalogued below by medium, in the order it entered the studio.</p>
+        <p style="font-size:1.02rem; margin:0; max-width:46ch;">Selected work is cataloged below by medium, in the order it entered the studio.</p>
       </div>
       <table class="type-table">
         <thead>

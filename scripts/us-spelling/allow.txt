@@ -1,0 +1,3 @@
+# Extended regexes. A line matching any of these is not counted.
+# Third-party API names spelled the British way (JUCE).
+juce::Colour|Colours::|[sg]etColour|findColour|ColourIds?|ColourGradient|Justification::centred

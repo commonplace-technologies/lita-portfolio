@@ -1,0 +1,5 @@
+# British spellings not yet converted, per file. Counts may only go down.
+# Regenerate with: scripts/us-spelling/check-us-spelling.sh --update
+docs/house-style.md	1
+site-content.json	1
+tools/build.mjs	1

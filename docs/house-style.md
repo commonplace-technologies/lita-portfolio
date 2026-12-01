@@ -16,7 +16,7 @@ The system has a name in the repo: **the studio ledger**.
 
 ## 1. Principles
 
-1. **Catalogue, don't curate loosely.** Every piece is an entry — numbered,
+1. **Catalog, don't curate loosely.** Every piece is an entry — numbered,
    dated, measured — the way an artist logs work in their own studio book, not
    the way a gallery wall label performs authority. Structure is information,
    not decoration.
@@ -245,7 +245,7 @@ mistake a placeholder for a decision:
 
 **Where the system lives**
 - Tokens & components — [`assets/css/style.css`](../assets/css/style.css)
-- Behaviour — [`assets/js/main.js`](../assets/js/main.js)
+- Behavior — [`assets/js/main.js`](../assets/js/main.js)
 - Content model — [`site-content.json`](../site-content.json),
   [`content/`](../content)
 - This document — `docs/house-style.md`

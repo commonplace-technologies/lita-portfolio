@@ -29,7 +29,7 @@ The system has a name in the repo: **the studio ledger**.
    never colors a background, a large surface, or plain body text. If
    something needs to stand out and it isn't a number or a link, it earns
    attention through size or position, not color.
-4. **Plaster, not paper.** The ground is a cool, considered stone-grey — chosen
+4. **Plaster, not paper.** The ground is a cool, considered stone-gray — chosen
    to feel like a studio wall, not a warm cafe-latte default. Dark mode is a
    true neutral charcoal, not a tinted inversion of the accent.
 5. **Flat and square.** No shadows, no rounded corners, no gradients. Structure
